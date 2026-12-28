@@ -1,0 +1,16 @@
+node_modules/
+.venv/
+__pycache__/
+.DS_Store
+*.raw
+*.f32
+*.wav
+*.mp4
+*.log
+cinema/[0-9].json
+cinema/notes.json
+cinema/list.txt
+cinema/view*.jpg
+cinema/big*.jpg
+objects/Keepsakes.*
+objects/test.html

@@ -1,0 +1,12 @@
+{
+  "dependencies": {
+    "playwright-core": "^1.66.1"
+  },
+  "name": "keepsakes",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "test": "node test/smoke.cjs",
+    "build": "cd objects && node build.cjs ../docs/index.html"
+  }
+}

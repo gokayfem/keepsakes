@@ -1,0 +1,81 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Keepsakes · Sonora</title>
+<meta name="description" content="Can you hear what a music box will play before winding it? Try three acoustic imaging simulations in your browser.">
+<meta property="og:title" content="Keepsakes">
+<meta property="og:description" content="Use simulated sound waves to find a fossil, read a locket and hear a music box.">
+<meta property="og:image" content="https://gokayfem.github.io/keepsakes/cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:,">
+<style>
+:root{color-scheme:dark;--gold:#f5d297;--light:#edf4fb;--blue:#97e3ff;--lt:#b8c9de;--dim:#859bb5;--hair:#acc8df35;--sans:system-ui,-apple-system,"Segoe UI",sans-serif;--mono:ui-monospace,Menlo,Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;color:var(--light);background:#070d18;font:16px/1.42 var(--sans);overflow:hidden}
+#scene,#hud{position:absolute;inset:0;width:100%;height:100%}
+#hud{cursor:grab;touch-action:none}#hud:active{cursor:grabbing}
+button{padding:10px 18px;border-radius:24px;color:var(--light);border:1px solid var(--hair);background:#071423ae;font:500 14px var(--sans);cursor:pointer}
+button:hover{border-color:var(--gold)}button.active,button.primary{border-color:#ffe6bc78;color:var(--gold)}
+button.primary{background:var(--gold);color:#191322;border-color:var(--gold);padding:13px 24px;font-weight:600}
+button.primary:hover{background:#ffe6c0}
+button[disabled]{cursor:progress;opacity:.55}
+header,section,footer,nav{display:flex;align-items:center;gap:10px}
+header,footer{position:absolute;left:5.5%;right:5.5%;justify-content:space-between}
+header{top:5%;height:42px}footer{bottom:4%;padding-top:14px;border-top:1px solid var(--hair)}
+.brand{font:600 16px var(--sans);letter-spacing:.15em}
+small{font:500 12px var(--mono);color:var(--lt);letter-spacing:.05em}
+.brand small{font-weight:400;letter-spacing:.11em}
+nav{border-radius:32px;border:1px solid var(--hair);background:#071423b0;gap:0;padding:4px}
+nav button{border:none;color:var(--lt);background:none;padding:8px 15px}
+nav .active{background:#253445}
+#main{position:absolute;left:5.5%;width:35%;top:50%;transform:translateY(-47%);pointer-events:none}
+#main button{pointer-events:auto}#main section{flex-wrap:wrap;gap:8px}#main h1{margin:.38em 0 .25em;font:400 clamp(40px,min(4.9vw,8.2vh),98px)/1.06 Georgia,'Times New Roman',serif;letter-spacing:-.018em}
+#main p{color:var(--lt);margin:0 0 1.42em;max-width:345px;font-size:clamp(15px,1.22vw,22px);line-height:1.5}
+#main small,.gold{color:var(--gold)}
+#under{margin-top:12px;font:13px var(--sans);color:var(--dim)}
+#main .text{background:none;color:var(--lt);border:none;font-size:13px;padding:6px 8px}
+[hidden],body.hide header,body.hide footer,body.hide main{display:none!important}
+#back{position:absolute;top:5%;right:5%;opacity:.72}#back:hover{opacity:1}
+dialog{border:1px solid var(--hair);background:linear-gradient(150deg,#142438f9,#081321fd);padding:26px;border-radius:26px;color:var(--light);width:min(470px,93vw);max-height:91vh;overflow:auto}
+dialog::backdrop{backdrop-filter:blur(7px);background:#04091792}
+dialog p{color:var(--lt);font-size:14px}dialog article{font:32px Georgia,serif}
+dialog strong{color:white}#close{margin-left:auto}
+dialog canvas{width:100%;background:#070f1b;display:block;margin-top:14px}
+#gloss{display:flex;justify-content:space-between;font-size:13px;margin-top:6px}
+#scores{line-height:1.65}
+i{color:var(--blue);font-style:normal}
+@media(max-width:1030px){.brand small,.desktop{display:none}button,nav button{font-size:13px;padding:9px 12px}}
+@media(max-aspect-ratio:1/1){
+ header{top:2.25%;height:auto;flex-wrap:wrap}.brand{font-size:13px}nav{order:3;width:100%;justify-content:space-evenly;margin-top:0}
+ nav button{flex:1;padding:5px 0}button{font-size:13px;padding:7px 10px}button.primary{padding:9px 17px}
+ #main{top:72%;transform:translateY(-43%);width:89%;text-align:center}
+ #main h1{font-size:clamp(26px,min(8.4vw,4.5vh),56px);margin:6px 0}#main br{display:none}
+ #main p{font-size:clamp(14px,2.1vh,16px);line-height:1.36;margin:0 auto 12px}
+ #main section{justify-content:center}small{font-size:10px}footer{bottom:2.3%;padding-top:8px;gap:6px}
+ #under{margin-top:5px}#main .text{padding:5px} #hide{display:none}#experiment{letter-spacing:0}
+}
+@media(max-height:680px) and (max-aspect-ratio:1/1){#main{top:70%}#main p{font-size:13px}header{gap:4px}#under{margin-top:2px}#main .text{font-size:12px}}
+@media(max-height:520px) and (min-aspect-ratio:1/1){header{top:3%}#main{width:38%}#main h1{font-size:7vh;margin:5px 0}#main p{font-size:13px;margin-bottom:8px}#under{margin-top:3px}button.primary,button,nav button{padding:6px 9px;font-size:12px}footer{bottom:3%;padding-top:3px}.brand{font-size:12px}small{font-size:10px}}
+@media(max-width:365px){header .brand{font-size:11px}header section{gap:4px}header section button{font-size:12px;padding:6px 8px}}
+</style></head>
+<body>
+<canvas id="scene"></canvas><canvas id="hud" aria-label="3D keepsake. Drag to turn, scroll to zoom."></canvas>
+<button id="back" hidden>Show controls</button>
+<header><section class="brand">KEEPSAKES <small> / SONORA</small></section>
+<nav id="menu"><button>Stone</button><button>Locket</button><button>Music box</button></nav>
+<section><button id="audio">Sound on</button><button id="info">How it works</button></section></header>
+<main id="main" aria-live="polite"><small id="phaseLabel"></small><h1 id="question"></h1><p id="story"></p><section id="actions"></section><section id="under"></section></main>
+<footer><small id="experiment">SIMULATED SOUND <span class="desktop">· DRAG TO TURN · SCROLL TO ZOOM</span></small><section><button id="hide" title="Double-click or press Escape to return">Focus</button><button id="reset">Reset view</button><button id="replay">Restart</button></section></footer>
+<dialog id="method"><section><article>Behind the scan</article><button id="close">Close ×</button></section>
+<p>These are three fictional keepsakes. Their outsides are artwork. We simulate a brief pulse of pressure shaped like a fossil, lettering or music-box pins, in a uniform medium. The stone, metal and wood are not part of the wave calculation. This is an illustration of acoustic imaging.</p>
+<div id="checkPanel" hidden>
+<strong>One sensor we kept hidden</strong>
+<canvas id="trace" width="800" height="225"></canvas>
+<div id="gloss"><span class="gold">Prediction</span><i>Hidden recording</i><span>0–40 µs</span></div>
+<p id="scores"></p>
+</div>
+<p>Both versions of a keepsake release the same total initial pressure. Their waves arrive at different times. The first glimpse uses only 18 sensors. The full scan uses 434 sensors on a 30 mm radius sphere, plus a JEPA-style prediction for the gaps. That prediction helps select possible source locations. A physics solver fits their strengths to the 434 recorded traces alone.</p>
+<p>The image is a 96³ estimate of the pressure at the instant the pulse began. High values glow. The patterns stay fixed during the scan. Colors and light sweeps are illustrative. Any music is synthesized separately.</p>
+<p>Only after fitting do we compare the fossil or words with the two authored patterns. For the box, we read a flat grid from left to right, choosing one pitch or a rest per column from the recovered volume. The notes you hear come from that grid.</p>
+<p>We check the result against 434 unused simulated recordings and the known source. The error is the L² difference divided by the reference norm. The image score covers signed pressures within 25.5 mm of the center. These sources are smooth and positive, with no noise, a known start time and a known sound speed.</p>
+<p><a class="gold" href="https://github.com/gokayfem/keepsakes">Source and tests on GitHub</a></p>
+</dialog>
+<script>__SCRIPT__</script>
+</body></html>

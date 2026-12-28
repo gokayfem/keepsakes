@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Keepsakes · Film</title>
+<meta property="og:title" content="Keepsakes · Film">
+<meta property="og:description" content="Can you tell what a music box will play without winding it? A 54-second simulation.">
+<meta property="og:image" content="https://gokayfem.github.io/keepsakes/cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}html{color-scheme:dark;background:#0c1015;color:#ededed;font:16px/1.55 system-ui}
+body{margin:auto;max-width:min(1200px,158vh);padding:3vw 4%}
+header,footer,section{display:flex;align-items:center;gap:20px}
+header,footer{justify-content:space-between;flex-wrap:wrap}
+strong{letter-spacing:.15em}a{color:#ffdda7;text-underline-offset:.24em}
+video{background:#000;width:100%;aspect-ratio:2;border-radius:8px;display:block;margin:24px auto 12px}
+summary{cursor:pointer}details{margin-top:22px;color:#c8d0dc;max-width:66ch}
+footer{font-size:14px;color:#aebacd}
+@media(max-width:600px){header{font-size:14px}video{margin-left:-4vw;width:100vw;border-radius:0}body{padding-top:8vw}section{gap:12px}}
+</style>
+<header><strong>KEEPSAKES</strong><section><a href="./">Try the scan</a><a href="https://github.com/gokayfem/keepsakes">Source</a></section></header>
+<main>
+<video controls playsinline preload="none" poster="cover.jpg" aria-label="Keepsakes, a film about simulated acoustic imaging">
+<source src="https://github.com/gokayfem/keepsakes/releases/download/v1.0.0/Keepsakes-Fieldnotes.mp4" type="video/mp4">
+<source src="https://v3b.fal.media/files/b/0ab847d1/veUW51g0A982v11qJ_GGm_Keepsakes-Fieldnotes.mp4" type="video/mp4">
+</video>
+<footer><span>54 seconds · Sound on for the music box</span><a href="https://github.com/gokayfem/keepsakes/releases/tag/v1.0.0">Download both cuts</a></footer>
+<details><summary>What happens in the film?</summary>
+<p>A stone, a locket and a music box each hide a shape. In the simulation, the shape emits a brief pulse. Sensors on a surrounding sphere record the waves over time. A small JEPA model predicts the missing recordings. A wave solver refines the shape to match the measured recordings.</p>
+<p>The blue light shows the estimated pressure at the moment of the pulse. It resolves into a spiral fossil, the words “Come home” and an arrangement of pins. Each pin becomes a note. The opening of “Twinkle, Twinkle, Little Star” plays as the comb travels across the board.</p>
+<p>The objects, lighting and moving parts are 3D illustrations. The waves travel through a uniform medium. The model omits the stone, metal and wood.</p>
+</details></main></html>
